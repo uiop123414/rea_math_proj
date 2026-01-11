@@ -1,0 +1,7 @@
+requests
+pandas
+tqdm
+matplotlib
+seaborn
+jinja2
+numpy
