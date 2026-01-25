@@ -1,0 +1,12 @@
+﻿metric,value
+total_vacancies,6370.0
+unique_cities,624.0
+unique_employers,2497.0
+share_with_salary,0.5265306122448979
+median_salary,90000.0
+mean_salary,110847.89564698868
+mean_quality_score,13.227704866562009
+share_remote,0.00282574568288854
+share_hybrid,0.0007849293563579278
+share_llm,0.0750392464678179
+mean_skills_per_vacancy,0.0

@@ -1,0 +1,64 @@
+data:
+  input_glob: "data/*.csv"
+  encoding: "utf-8"
+
+columns:
+  published_at: null
+  city: null
+  employer: null
+  description: null
+  experience: null
+  schedule: null
+  employment: null
+  skills: null
+  salary_from: null
+  salary_to: null
+  salary_currency: null
+
+filters:
+  min_city_vacancies: 10
+  min_employer_vacancies: 5
+  top_n_cities: 10
+  top_n_employers: 20
+  top_n_skills: 50
+  exclude_cities:
+    # Украина и Грузия
+    - "Тбилиси"
+    - "Кировград"
+    - "Казачье"
+    - "Белев"
+    - "Адамовка"
+    - "Садовое"
+    # ОАЭ
+    - "Дубай"
+    - "Абу-Даби"
+    - "Шарджа"
+    - "Аджман"
+    - "Рас-эль-Хайма"
+    - "Фуджейра"
+    - "Умм-эль-Кайвайн"
+    - "Дубаи"
+    - "Dubai"
+    - "Abu Dhabi"
+    - "Sharjah"
+  exclude_city_patterns:  # regex паттерны для надёжности
+    - "ОАЭ"
+    - "UAE"
+    - "Эмират"
+
+
+nlp:
+  min_text_length: 50
+  n_topics: 5
+  top_terms_per_topic: 10
+
+geo:
+  world_cities_csv: "cache/worldcities.csv"
+  geocode_cache_csv: "cache/geocode_cache.csv"
+  geocode_user_agent: "ai-jobs-analyzer"
+  geocode_rate_limit_sec: 1.0
+
+output:
+  results_dir: "results"
+  package_name: "ai-jobs-analysis"
+  html_template: "template.html"

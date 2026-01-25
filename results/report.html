@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <title>Анализ вакансий (декабрь 2025)</title>
+  <style>
+    body { font-family: 'Segoe UI', Arial, sans-serif; margin: 30px; color: #2c3e50; background: #ecf0f1; }
+    .container { max-width: 1400px; margin: 0 auto; background: white; padding: 30px; border-radius: 12px; box-shadow: 0 4px 6px rgba(0,0,0,0.1); }
+    h1 { color: #e74c3c; border-bottom: 3px solid #e74c3c; padding-bottom: 10px; }
+    h2 { color: #3498db; margin-top: 30px; border-left: 5px solid #3498db; padding-left: 15px; }
+    h3 { color: #2c3e50; margin-top: 20px; }
+    .muted { color: #7f8c8d; font-size: 0.9em; }
+    .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 20px; margin: 20px 0; }
+    .stat-card { background: #ecf0f1; padding: 20px; border-radius: 10px; border-left: 4px solid #3498db; }
+    .stat-card strong { font-size: 1.8em; color: #2c3e50; display: block; margin-top: 5px; }
+    .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin: 20px 0; }
+    .card { border: 2px solid #bdc3c7; border-radius: 10px; padding: 20px; background: #fff; }
+    .info-box { background: #fff3cd; border-left: 5px solid #ffc107; padding: 15px; margin: 15px 0; border-radius: 8px; }
+    .warning-box { background: #f8d7da; border-left: 5px solid #dc3545; padding: 15px; margin: 15px 0; border-radius: 8px; }
+    img { max-width: 100%; border: 2px solid #ecf0f1; border-radius: 10px; margin: 10px 0; }
+    a { color: #e74c3c; text-decoration: none; font-weight: bold; }
+    a:hover { text-decoration: underline; }
+    code { background: #ecf0f1; padding: 3px 8px; border-radius: 5px; font-family: 'Courier New', monospace; }
+    .footer { margin-top: 40px; padding-top: 20px; border-top: 2px solid #ecf0f1; text-align: center; color: #95a5a6; }
+    ul { line-height: 1.8; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>📊 Расширенный анализ вакансий ИИ-специалистов (декабрь 2025)</h1>
+    <div class="muted">Сгенерировано: 25.01.2026 21:29</div>
+    
+    <h2>Ключевые показатели</h2>
+    <div class="stats">
+      <div class="stat-card">
+        <div class="muted">Всего вакансий</div>
+        <strong>6370</strong>
+      </div>
+      <div class="stat-card">
+        <div class="muted">Городов</div>
+        <strong>624</strong>
+      </div>
+      <div class="stat-card">
+        <div class="muted">Работодателей</div>
+        <strong>2497</strong>
+      </div>
+      <div class="stat-card">
+        <div class="muted">Медианная зарплата</div>
+        <strong>90000 ₽</strong>
+      </div>
+      <div class="stat-card">
+        <div class="muted">Доля с LLM/GenAI</div>
+        <strong>7.5%</strong>
+      </div>
+      <div class="stat-card">
+        <div class="muted">Доля Remote</div>
+        <strong>0.3%</strong>
+      </div>
+    </div>
+
+    <h2>📈 Динамика внутри периода</h2>
+    <p>Анализ изменений числа вакансий, качества и содержания по дням декабря:</p>
+    
+    
+    <h3>Количество вакансий</h3>
+    <img src="figures/daily_vacancies.png" alt="Динамика вакансий">
+    
+    
+    
+    <h3>Качество вакансий</h3>
+    <img src="figures/daily_quality.png" alt="Динамика качества">
+    
+    
+    
+    <h3>LLM/GenAI навыки</h3>
+    <img src="figures/daily_llm.png" alt="Доля LLM">
+    
+
+
+    <h2>🗺️ Географический разрез</h2>
+    <p>Интерактивная карта: <a href="maps/world_map.html" target="_blank">maps/world_map.html</a></p>
+    
+    
+    <h3>Сравнение топ-5 городов</h3>
+    <img src="figures/city_comparison.png" alt="Сравнение городов">
+    
+    
+    <h3>Кластерный анализ городов</h3>
+    
+    <div class="info-box">
+      <strong>📐 Что показывают оси графика PCA?</strong>
+      <p><strong>Метод главных компонент (PCA)</strong> преобразует 14 признаков городов в две интегральные оси:</p>
+      <ul>
+        <li><strong>ГК1 и ГК2</strong> — линейные комбинации всех признаков (зарплата, remote, LLM и т.п.)</li>
+        <li><strong>Процент вариации</strong> показывает, сколько различий между городами объясняет каждая ось</li>
+        <li><strong>Подписи осей</strong> автоматически формируются на основе анализа весов признаков</li>
+      </ul>
+      <p><strong>Близость городов</strong> на графике = похожесть профилей.</p>
+    </div>
+    
+    
+    <img src="figures/city_clusters_pca.png" alt="Кластеры городов">
+    <p>Профили кластеров: <code>tables/city_cluster_profiles.csv</code></p>
+    
+
+    <h2>🏢 Корпоративный разрез</h2>
+    <p>Полный рейтинг: <code>tables/employer_ranking.csv</code></p>
+    
+    <img src="figures/top_employers.png" alt="Топ работодателей">
+    
+    
+    
+    <h3>Сравнение топ-работодателей</h3>
+    <img src="figures/employer_comparison.png" alt="Сравнение работодателей">
+    
+
+    <h2>🔮 Прогнозы</h2>
+    <div class="warning-box">
+      <strong>⚠️ Методологическое ограничение</strong>
+      <p>Набор данных охватывает только один месяц (декабрь 2025), что делает невозможным построение статистически корректных временных прогнозов. Вместо этого используется <strong>качественная экстраполяция</strong> на основе внутримесячных трендов.</p>
+    </div>
+    
+    
+    <img src="figures/simple_forecast.png" alt="Прогноз">
+    
+    <p><strong>Выявленный тренд:</strong> рост (R²=0.163)</p>
+    
+    
+    
+    <div class="info-box">
+      <strong>Качественные выводы о будущем рынка:</strong>
+      <ul>
+        <li>Рост спроса на специалистов с LLM/GenAI навыками</li>
+        <li>Увеличение доли удалённого формата работы</li>
+        <li>Смещение рынка в сторону senior-позиций</li>
+        <li>Усиление требований к портфолио и практическому опыту</li>
+      </ul>
+    </div>
+
+    <h2>📝 Анализ описаний (NLP)</h2>
+    <div class="grid">
+      <div class="card">
+        <h3>Топ-термины</h3>
+        
+        <img src="figures/top_terms.png" alt="Топ термины">
+        
+        <p>CSV: <code>nlp/top_terms.csv</code></p>
+      </div>
+      <div class="card">
+        <h3>Опыт работы</h3>
+        
+        <img src="figures/experience_distribution.png" alt="Распределение опыта">
+        
+      </div>
+    </div>
+    <p>Темы (NMF): <code>nlp/topics_nmf.csv</code><br>
+    Прагматические индикаторы: <code>nlp/pragmatics_aggregate.csv</code></p>
+
+    <h2>📦 Экспорт</h2>
+    <p>Все результаты в: <code>results/</code><br>
+    Для создания архива: <code>make package</code></p>
+
+    <div class="footer">
+      <p>Анализ выполнен с помощью extended_pipeline.py | Python 3.x | pandas, scikit-learn, folium</p>
+    </div>
+  </div>
+</body>
+</html>
